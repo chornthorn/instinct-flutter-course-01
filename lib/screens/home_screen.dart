@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:instinct_mobile/screens/profile_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -40,6 +41,30 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                final args = ProfilePageArguments(
+                  title: "Hello From Home Page",
+                  counter: 10,
+                );
+                Navigator.pushReplacementNamed(
+                  context,
+                  "/profile",
+                  // arguments: {"counter": 10, "title": "Hello From Home Page"},
+                  arguments: args,
+                );
+              },
+              child: Text("Profile"),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, "/favorite");
+              },
+              child: Text("Favorite"),
+            ),
+            SizedBox(height: 20),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(24.0),
